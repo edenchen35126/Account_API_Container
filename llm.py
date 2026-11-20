@@ -2922,7 +2922,12 @@ OCR 文字如下：
         result["x1"] = min(x1, x2)
         result["x2"] = max(x1, x2)
         result["y1"] = min(y1, y2)
-        result["y2"] = max(y1, y2)  
+        result["y2"] = max(y1, y2)
+
+        # 定位失敗常回傳全零座標，必須在擴展前攔截，避免變成左上角的假區域。
+        if result["x2"] <= result["x1"] or result["y2"] <= result["y1"]:
+            print(f"[LLM區域定位] 原始定位區域無效，視為定位失敗：{result}")
+            return {}
 
         def _parse_ocr_position_items(raw: str) -> list[dict]:
             """Parse lines like: [x1,y1,x2,y2]text  [x1,y1,x2,y2]text ..."""
@@ -3380,6 +3385,11 @@ OCR 文字如下：
             f"x1={result['x1']} y1={result['y1']} "
             f"x2={result['x2']} y2={result['y2']}"
         )
+
+        # 擴展與頁面邊界限制後仍需檢查，避免區域落在頁面外而失去寬高。
+        if result["x2"] <= result["x1"] or result["y2"] <= result["y1"]:
+            print(f"[LLM區域定位] 擴展後區域無效，視為定位失敗：{result}")
+            return {}
 
         return result
 

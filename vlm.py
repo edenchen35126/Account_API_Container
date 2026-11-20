@@ -65,13 +65,24 @@ def _normalize_field_confidence_map(raw_map, allowed_fields: list) -> dict:
 # 工具函式
 # =========================
 def crop_image_region(image_pil: Image.Image, bbox: list, padding: int = 30) -> Image.Image:
-    """裁切圖片指定區域，加 padding 避免切太緊"""
+    """裁切圖片指定區域；無效座標改用整張圖，避免產生零尺寸圖片。"""
     w, h    = image_pil.size
-    x1, y1, x2, y2 = bbox
-    x1 = max(0, x1 - padding)
-    y1 = max(0, y1 - padding)
-    x2 = min(w, x2 + padding)
-    y2 = min(h, y2 + padding)
+    try:
+        x1, y1, x2, y2 = (int(value) for value in bbox)
+        if x2 <= x1 or y2 <= y1:
+            raise ValueError("原始裁切區域寬高必須大於 0")
+
+        padding = max(0, int(padding))
+        x1 = max(0, x1 - padding)
+        y1 = max(0, y1 - padding)
+        x2 = min(w, x2 + padding)
+        y2 = min(h, y2 + padding)
+        if x2 <= x1 or y2 <= y1:
+            raise ValueError("限制至圖片範圍後，裁切區域寬高必須大於 0")
+    except (TypeError, ValueError, OverflowError) as exc:
+        print(f"[VLM裁切] 無效 bbox={bbox}（{exc}），改用整張圖")
+        return image_pil.copy()
+
     return image_pil.crop((x1, y1, x2, y2))
 
 
@@ -1874,7 +1885,7 @@ def extract_fields_from_image_region(
                     image_pil
                 )
             )
-        
+
 
     field_instructions = {
         "發票日期": """

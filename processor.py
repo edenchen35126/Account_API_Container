@@ -3098,7 +3098,6 @@ def process_document(file_path: str, work_dir: str) -> list[dict]:
                         val = retry_result.get(field)
                         if val is None:
                             continue
-
                         print(f"[LLM重試] 更新欄位 [{field}]: → {val}")
 
                         if field == "發票號碼":
@@ -3333,7 +3332,6 @@ def process_document(file_path: str, work_dir: str) -> list[dict]:
                         val = vlm_result.get(field)
                         if val is None:
                             continue
-                        
                         print(f"[VLM保底] 第{vlm_attempt}次 更新欄位 [{field}]: → {val}")
 
                         if field == "發票號碼":
@@ -4194,6 +4192,7 @@ def process_document(file_path: str, work_dir: str) -> list[dict]:
 
             #     vlm_input_amount = page
 
+
             # ============================================================
             # ✅ 台光電子材料：只使用目前流程已取得的最終賣方名稱決定 Prompt
             # ============================================================
@@ -4217,7 +4216,7 @@ def process_document(file_path: str, work_dir: str) -> list[dict]:
                     f"賣方名稱={seller_company_name!r}"
                 )
 
-            # ✅ 先清除舊值
+             # ✅ 先清除舊值
             for field_name in _amount_failed_fields:
                 llm_fields[field_name] = None
                 field_source.pop(field_name, None)
