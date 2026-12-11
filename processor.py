@@ -74,6 +74,8 @@ OCR_API_URL = config.get(
     "http://mis-4141:8080/paddleocr/ocr"
 )
 OCR_API_TIMEOUT = config.get("paddleocr_api_timeout", 300)
+OCR_API_KEY = os.getenv("OCR_API_KEY") or config.get("paddleocr_api_key")
+OCR_API_HEADERS = {"X-API-Key": OCR_API_KEY} if OCR_API_KEY else {}
 
 
 def get_period_start_month(month: int) -> int:
@@ -1463,6 +1465,7 @@ def run_ocr(image_path: str = None, image_bytes: bytes = None, filename: str = N
         if file_obj is not None:
             response = requests.post(
                 OCR_API_URL,
+                headers=OCR_API_HEADERS,
                 files={"file": (filename, file_obj, content_type)},
                 timeout=(10, OCR_API_TIMEOUT),
             )
@@ -1470,6 +1473,7 @@ def run_ocr(image_path: str = None, image_bytes: bytes = None, filename: str = N
             with open(image_path, "rb") as image_file:
                 response = requests.post(
                     OCR_API_URL,
+                    headers=OCR_API_HEADERS,
                     files={"file": (filename, image_file, content_type)},
                     timeout=(10, OCR_API_TIMEOUT),
                 )

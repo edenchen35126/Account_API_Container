@@ -1,5 +1,5 @@
 {
-  "paddleocr_api_url": "http://mis-4141:8081/paddleocr/ocr",
+  "paddleocr_api_url": "http://10.2.5.111:8195/ocr",
   "paddleocr_api_timeout": 300,
   "excel_path": "file/會計憑證POC.xlsx",
   "detail_field_presets": {
