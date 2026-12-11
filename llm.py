@@ -12,9 +12,9 @@ load_dotenv()
 # LLM 設定
 # =========================
 
-VLLM_LLM_MODEL = os.environ["VLLM_LLM_MODEL2"]
+# VLLM_LLM_MODEL = os.environ["VLLM_LLM_MODEL2"]
 VLLM_LLM_MODEL_2 = os.environ["VLLM_LLM_MODEL5"]
-VLLM_LLM_MODEL_3 = os.environ["VLLM_LLM_MODEL6"]
+
 
 VLLM_LLM_API_BASE = os.environ["VLLM_LLM_API_BASE2"]
 
@@ -607,7 +607,7 @@ OCR 文字如下：
 ---"""
 
     try:
-        print(f"[LLM] 開始呼叫 LLM，模型：{VLLM_LLM_MODEL}")
+        print(f"[LLM] 開始呼叫 LLM，模型：{VLLM_LLM_MODEL_2}")
 
         response = client.chat.completions.create(
             model=VLLM_LLM_MODEL_2,
@@ -3448,7 +3448,7 @@ OCR 文字如下：
     try:
         print(f"[LLM稅別判斷] 開始判斷稅別勾選狀態...")
         response = client.chat.completions.create(
-            model=VLLM_LLM_MODEL,
+            model=VLLM_LLM_MODEL_2,
             messages=[{"role": "user", "content": prompt}],
             max_tokens=256,
             temperature=0.0
@@ -3876,7 +3876,7 @@ def compare_chinese_amount_meaning_by_llm(ocr_chinese: str, total_amount) -> tup
     try:
         print(f"[中文金額比對] 程式碼轉換失敗，改用 LLM 比對")
         response = client.chat.completions.create(
-            model=VLLM_LLM_MODEL,
+            model=VLLM_LLM_MODEL_2,
             messages=[{"role": "user", "content": prompt}],
             max_tokens=256,
             temperature=0.0

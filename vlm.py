@@ -21,9 +21,9 @@ load_dotenv()
 ENV_PATH = Path(__file__).resolve().parent / ".env"
 load_dotenv(ENV_PATH)
 
-VLLM_LLM_MODEL2 = os.environ["VLLM_LLM_MODEL2"]
-VLLM_LLM_MODEL3 = os.environ["VLLM_LLM_MODEL3"]
-VLLM_LLM_MODEL4 = os.environ["VLLM_LLM_MODEL4"]
+# VLLM_LLM_MODEL2 = os.environ["VLLM_LLM_MODEL2"]
+# VLLM_LLM_MODEL3 = os.environ["VLLM_LLM_MODEL3"]
+# VLLM_LLM_MODEL4 = os.environ["VLLM_LLM_MODEL4"]
 VLLM_LLM_MODEL5 = os.environ["VLLM_LLM_MODEL5"]
 VLLM_LLM_API_BASE2 = os.environ["VLLM_LLM_API_BASE2"]
 
@@ -455,7 +455,7 @@ def _has_suspected_financial_uppercase_amount(
         b64_image = image_to_base64(image_pil)
 
         response = client.chat.completions.create(
-            model=VLLM_LLM_MODEL2,
+            model=VLLM_LLM_MODEL5,
             messages=[{
                 "role": "user",
                 "content": [
@@ -1448,7 +1448,7 @@ REDUCTION SOLUTION CU-14
         b64_image = image_to_base64(image_pil)
 
         response = client.chat.completions.create(
-            model=VLLM_LLM_MODEL2,
+            model=VLLM_LLM_MODEL5,
             messages=[
                 {
                     "role": "user",
@@ -1634,7 +1634,7 @@ def _has_explicit_remark_field(
         b64_image = image_to_base64(image_pil)
 
         response = client.chat.completions.create(
-            model=VLLM_LLM_MODEL2,
+            model=VLLM_LLM_MODEL5,
             messages=[
                 {
                     "role": "user",
@@ -1801,9 +1801,9 @@ def extract_fields_from_image_region(
     # else:
     #     VLLM_MODEL = VLLM_LLM_MODEL2
     if len(failed_fields) == 1 and failed_fields[0] == "營業稅稅別判斷":
-        VLLM_MODEL = VLLM_LLM_MODEL3
+        VLLM_MODEL = VLLM_LLM_MODEL5
     else:
-        VLLM_MODEL = VLLM_LLM_MODEL4
+        VLLM_MODEL = VLLM_LLM_MODEL5
 
      # 保留最初要求的欄位清單。
     requested_fields = list(
@@ -3330,7 +3330,7 @@ def extract_invoice_number_from_image(image_pil: Image.Image, known_prefix: str 
         b64_image = image_to_base64(image_pil)
 
         response = client.chat.completions.create(
-            model=VLLM_LLM_MODEL2,
+            model=VLLM_LLM_MODEL5,
             messages=[{
                 "role": "user",
                 "content": [
@@ -3528,7 +3528,7 @@ def extract_tax_type_from_image(image_pil: Image.Image) -> dict:
         b64_image = image_to_base64(image_pil)
 
         response = client.chat.completions.create(
-            model=VLLM_LLM_MODEL2,
+            model=VLLM_LLM_MODEL5,
             messages=[{
                 "role": "user",
                 "content": [
@@ -3641,7 +3641,7 @@ uncertain：
     try:
         b64_image = image_to_base64(image_pil)
         response = client.chat.completions.create(
-            model=VLLM_LLM_MODEL2,
+            model=VLLM_LLM_MODEL5,
             messages=[{
                 "role": "user",
                 "content": [
@@ -3776,7 +3776,7 @@ def detect_multi_invoice(image_input, save_debug_path: str = None) -> dict:
 
     # 呼叫 VLM
     response = client.chat.completions.create(
-        model=VLLM_LLM_MODEL2,
+        model=VLLM_LLM_MODEL5,
         messages=[
             {
                 "role": "user",
